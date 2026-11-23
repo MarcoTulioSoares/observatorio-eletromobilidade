@@ -1,0 +1,10 @@
+{
+  "padrao": "stata",
+  "stata": {
+    "provisorio": false,
+    "fonte": "Estudo econométrico (Stata 16), efeitos fixos com cluster por estado — resultado principal do TCC 2",
+    "aviso": "",
+    "dipva": 0.0216282,
+    "recarga": 0.0010568
+  }
+}

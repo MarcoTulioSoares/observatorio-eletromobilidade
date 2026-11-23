@@ -1,0 +1,8 @@
+arquivo,sha256,bytes,descricao,origem
+abve_base_consolidada_2025.xlsx,7eee49cdf679ad75cc808ffce368b8488ef9a0a6c6c9c9709ceddd9ecc6d53e3,415182,"Base consolidada do projeto (Renavam/ANFAVEA por UF, categoria e combustível; DIPVA; PIB per capita; população)",Planilha Vendas_VE_por_Estado_ABVE_Dados_2025.xlsx mantida pelos orientadores
+abve_recarga_uf_fev2026.csv,fd9ecab921d389273752228690820f34d50b356f53cee887afe7c0477bfe88b9,994,"ABVE Data / Tupi Mobilidade - Eletropostos por estado, fev/2026",https://abve.org.br/abve-data/
+aneel_tarifas_estado_subgrupo_ano.csv,15aeaf07b66afbb6a901ed0f936d0d75e499e5c944cb7e18ce6083b3f4b8aef6,99339,"ANEEL - Tarifas homologadas (TE+TUSD) por distribuidora, agregadas por UF, subgrupo e ano",Gerado por coleta_legado/energia.py a partir da base de tarifas da ANEEL
+anp_precos_semanais_estados_desde_2013.xlsx,2d184695956615bd4ed6d58de8f39fbd813690d30d903f5b97948c6c64e32f76,12168795,"ANP - Levantamento de Preços de Combustíveis, série semanal por estado",https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/serie-historica-do-levantamento-de-precos
+consumo_energetico_categorias.csv,9f7e49b4fe54798002cd67ed7f02a274f71d129b668631fb73a5e9584f2360ea,1004,Eficiência energética por categoria e vetor,"Inmetro/PBEV, EPE, ICCT; linhas 'a confirmar' são premissas"
+ibge_area_territorial_uf_2024.csv,2439e008b2ae4653f0e5b07f884f55c35a1e1a0fe4ada15224e1bc98a8c7f6fd,426,IBGE - Áreas territoriais 2024,https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15761-areas-dos-municipios.html
+recarga_totais_nacionais.csv,b06500bb939707ea2718503ede46d827fd90eef068cae1e79d65efed78bb4d9c,543,Totais nacionais de pontos de recarga 2021-2026,ABVE/Tupi Mobilidade e EPE (PDE 2035)

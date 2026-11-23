@@ -1,0 +1,116 @@
+﻿SIGLA_ANEEL;SIGLA_CHAVE;ESTADOS;ORIGEM_MAPEAMENTO;OBSERVACAO_MAPEAMENTO
+AME;AME;AM;ouvidoria_dominante;"UF dominante=AM; share=0.9983; total=7079"
+BOA VISTA;BOA VISTA;RR;ouvidoria_dominante;"UF dominante=RR; share=0.9989; total=3488"
+CASTRO-DIS;CASTRO-DIS;PR;manual_alias_mapa_curado;Alias nacional da Castro-DIS.
+CEA;CEA;AP;ouvidoria_dominante;"UF dominante=AP; share=0.9973; total=1856"
+CEDRAP;CEDRAP;SP;mapa_curado;Referencia: Cedrap
+CEDRI;CEDRI;SP;mapa_curado;Referencia: Cedri
+CEEE-D;CEEE-D;RS;ouvidoria_dominante;"UF dominante=RS; share=0.9998; total=31046"
+CEGERO;CEGERO;SC;mapa_curado;Referencia: CEGERO
+CEJAMA;CEJAMA;SC;mapa_curado;Referencia: Cejama
+CELESC;CELESC;SC;ouvidoria_dominante;"UF dominante=SC; share=0.9950; total=75955"
+CELETRO;CELETRO;RS;mapa_curado;Referencia: CELETRO
+CEMIG-D;CEMIG-D;MG;mapa_curado;Referencia: Cemig-D
+CEMIRIM;CEMIRIM;SP;mapa_curado;Referencia: Cemirim
+CEPRAG;CEPRAG;SC;mapa_curado;Referencia: Ceprag
+Ceraçá;CERACA;SC;mapa_curado;Referencia: Ceraça
+CERAL ANITÁPOLIS;CERAL ANITAPOLIS;SC;mapa_curado;Referencia: Ceral Anitápolis
+CERAL ARARUAMA;CERAL ARARUAMA;RJ;mapa_curado;Referencia: Ceral Araruama
+CERAL-DIS;CERAL-DIS;PR;manual_alias_mapa_curado;Alias nacional da Ceral DIS.
+CERBRANORTE;CERBRANORTE;SC;mapa_curado;Referencia: Cerbranorte
+CERCI;CERCI;RJ;mapa_curado;Referencia: CERCI
+CERCOS;CERCOS;SE;mapa_curado;Referencia: Cercos
+CEREJ;CEREJ;SC;mapa_curado;Referencia: Cerej
+CERES;CERES;MG|RJ;mapa_curado;Referencia: Ceres
+CERFOX;CERFOX;RS;mapa_curado;Referencia: CERFOX
+CERGAL;CERGAL;SC;mapa_curado;Referencia: Cergal
+CERGAPA;CERGAPA;SC;mapa_curado;Referencia: Cergapa
+CERGRAL;CERGRAL;SC;mapa_curado;Referencia: Cergral
+CERILUZ;CERILUZ;RS;mapa_curado;Referencia: Ceriluz
+CERIM;CERIM;SP;mapa_curado;Referencia: Cerim
+CERIPa;CERIPA;SP;mapa_curado;Referencia: Ceripa
+CERIS;CERIS;SP;mapa_curado;Referencia: Ceris
+CERMC;CERMC;SP;mapa_curado;Referencia: CERMC
+CERMISSÕES;CERMISSOES;RS;mapa_curado;Referencia: Cermissões
+CERMOFUL;CERMOFUL;SC;mapa_curado;Referencia: Cermoful
+CERNHE;CERNHE;SP;mapa_curado;Referencia: Cernhe
+CERPALO;CERPALO;SC;mapa_curado;Referencia: Cerpalo
+CERPRO;CERPRO;SP;mapa_curado;Referencia: Cerpro
+CERR;CERR;RR;mapa_curado;Referencia: CERR
+CERRP;CERRP;SP;mapa_curado;Referencia: CERRP
+CERSAD DISTRIBUI;CERSAD DISTRIBUI;SC;manual_alias_mapa_curado;Nome truncado da Cersad.
+CERSUL;CERSUL;SC;mapa_curado;Referencia: Cersul
+CERTAJA;CERTAJA;RS;mapa_curado;Referencia: Certaja
+CERTEL ENERGIA;CERTEL ENERGIA;RS;manual_alias_mapa_curado;Alias nacional da Certel.
+CERTHIL;CERTHIL;RS;mapa_curado;Referencia: CERTHIL
+CERTREL;CERTREL;SC;mapa_curado;Referencia: Certrel
+CERVAM;CERVAM;SP;mapa_curado;Referencia: CERVAM
+CETRIL;CETRIL;SP;mapa_curado;Referencia: Cetril
+CFLO;CFLO;PR;mapa_curado;Referencia: CFLO
+CHESP;CHESP;GO;mapa_curado;Referencia: Chesp
+CNEE;CNEE;SP;mapa_curado;Referencia: CNEE
+COCEL;COCEL;PR;mapa_curado;Referencia: Cocel
+CODESAM;CODESAM;SC;mapa_curado;Referencia: Codesam
+COELBA;COELBA;BA;ouvidoria_dominante;"UF dominante=BA; share=0.9982; total=100467"
+COOPERA;COOPERA;SC;mapa_curado;Referencia: Coopera
+COOPERALIANÇA;COOPERALIANCA;SC;mapa_curado;Referencia: Cooperaliança
+COOPERCOCAL;COOPERCOCAL;SC;mapa_curado;Referencia: Coopercocal
+COOPERLUZ;COOPERLUZ;RS;mapa_curado;Referencia: Cooperluz
+COOPERMILA;COOPERMILA;SC;mapa_curado;Referencia: Coopermila
+COOPERNORTE;COOPERNORTE;RS;mapa_curado;Referencia: COOPERNORTE
+COOPERSUL;COOPERSUL;RS;mapa_curado;Referencia: COOPERSUL
+COOPERZEM;COOPERZEM;SC;mapa_curado;Referencia: COOPERZEM
+COORSEL;COORSEL;SC;mapa_curado;Referencia: Coorsel
+COPEL-DIS;COPEL-DIS;PR;mapa_curado;Referencia: Copel-DIS
+COPREL;COPREL;RS;mapa_curado;Referencia: COPREL
+COSERN;COSERN;RN;ouvidoria_dominante;"UF dominante=RN; share=0.9966; total=22307"
+CPFL JAGUARI;CPFL JAGUARI;SP;manual_ouvidoria_dominante;UF dominante na ouvidoria e concessao paulista.
+CPFL LESTE PAULI;CPFL LESTE PAULI;SP;manual_alias_mapa_curado;Nome truncado da CPFL Leste Paulista.
+CPFL MOCOCA;CPFL MOCOCA;MG|SP;mapa_curado;Referencia: CPFL Mococa
+CPFL SANTA CRUZ;CPFL SANTA CRUZ;MG|PR|SP;mapa_curado;Referencia: CPFL Santa Cruz
+CPFL SUL PAULIST;CPFL SUL PAULIST;SP;manual_alias_mapa_curado;Nome truncado da CPFL Sul Paulista.
+CPFL-PAULISTA;CPFL-PAULISTA;SP;ouvidoria_dominante;"UF dominante=SP; share=0.9990; total=26161"
+CPFL-PIRATINING;CPFL-PIRATINING;SP;ouvidoria_dominante;"UF dominante=SP; share=0.9996; total=15807"
+CRELUZ-D;CRELUZ-D;RS;mapa_curado;Referencia: Creluz-D
+DCELT;DCELT;SC;mapa_curado;Referencia: Dcelt
+DEMEI;DEMEI;RS;mapa_curado;Referencia: Demei
+DMED;DMED;MG;mapa_curado;Referencia: DMED
+EAC;EAC;AC;ouvidoria_dominante;"UF dominante=AC; share=0.9962; total=1564"
+EBO;EBO;PB;manual_fonte_oficial_aneel;Energisa Borborema, concessao na Paraiba.
+EDEVP;EDEVP;SP;mapa_curado;Referencia: EDEVP
+EDP ES;EDP ES;ES;mapa_curado;Referencia: EDP ES
+EDP SP;EDP SP;SP;mapa_curado;Referencia: EDP SP
+EEB;EEB;MG|SP;manual_fonte_oficial_aneel;Empresa Eletrica Bragantina, concessao em SP e MG.
+EFLJC;EFLJC;SC;manual_ouvidoria_dominante;Empresa Forca e Luz Joao Cesa, concentrada em Santa Catarina.
+EFLUL;EFLUL;SC;manual_ouvidoria_dominante;Empresa Forca e Luz de Urussanga, concentrada em Santa Catarina.
+ELEKTRO;ELEKTRO;MS|SP;manual_multi_uf;Concessao historica da Elektro em Sao Paulo e Mato Grosso do Sul.
+ELETROCAR;ELETROCAR;RS;ouvidoria_dominante;"UF dominante=RS; share=0.9931; total=1308"
+ELETROPAULO;ELETROPAULO;SP;ouvidoria_dominante;"UF dominante=SP; share=0.9996; total=62110"
+ELFSM;ELFSM;ES;ouvidoria_dominante;"UF dominante=ES; share=1.0000; total=214"
+EMR;EMR;MG|RJ;manual_multi_uf;Alias de Energisa Minas-Rio.
+EMS;EMS;MS;ouvidoria_dominante;"UF dominante=MS; share=0.9995; total=17378"
+EMT;EMT;MT;ouvidoria_dominante;"UF dominante=MT; share=0.9974; total=9480"
+ENEL CE;ENEL CE;CE;ouvidoria_dominante;"UF dominante=CE; share=0.9988; total=464313"
+ENEL RJ;ENEL RJ;RJ;ouvidoria_dominante;"UF dominante=RJ; share=0.9986; total=339855"
+ENF;ENF;RJ;manual_fonte_oficial_aneel;Energisa Nova Friburgo, concessao no Rio de Janeiro.
+EPB;EPB;PB;ouvidoria_dominante;"UF dominante=PB; share=0.9948; total=9372"
+EQUATORIAL AL;EQUATORIAL AL;AL;ouvidoria_dominante;"UF dominante=AL; share=0.9937; total=97853"
+EQUATORIAL GO;EQUATORIAL GO;GO;ouvidoria_dominante;"UF dominante=GO; share=0.9994; total=155573"
+EQUATORIAL MA;EQUATORIAL MA;MA;ouvidoria_dominante;"UF dominante=MA; share=0.9938; total=73122"
+EQUATORIAL PA;EQUATORIAL PA;PA;ouvidoria_dominante;"UF dominante=PA; share=0.9976; total=189534"
+EQUATORIAL PI;EQUATORIAL PI;PI;ouvidoria_dominante;"UF dominante=PI; share=0.9967; total=73350"
+ERO;ERO;RO;ouvidoria_dominante;"UF dominante=RO; share=0.9987; total=3990"
+ESE;ESE;SE;ouvidoria_dominante;"UF dominante=SE; share=0.9990; total=3953"
+ESS;ESS;MG|SP;manual_multi_uf;Alias de Energisa Sul-Sudeste com cobertura material em SP e MG.
+ETO;ETO;TO;ouvidoria_dominante;"UF dominante=TO; share=0.9985; total=3274"
+HIDROPAN;HIDROPAN;RS;ouvidoria_dominante;"UF dominante=RS; share=1.0000; total=251"
+LIGHT SESA;LIGHT SESA;RJ;ouvidoria_dominante;"UF dominante=RJ; share=0.9994; total=32515"
+MUXENERGIA;MUXENERGIA;RS;manual_ouvidoria_dominante;UF dominante na ouvidoria.
+Não Informado;NAO INFORMADO;;ignorado;Sigla residual sem distribuidora identificavel.
+Neoenergia Brasília;NEOENERGIA BRASILIA;DF;ouvidoria_dominante;"UF dominante=DF; share=0.9943; total=61096"
+Neoenergia PE;NEOENERGIA PE;PE;ouvidoria_dominante;"UF dominante=PE; share=0.9995; total=111553"
+PACTO ENERGIA PR;PACTO ENERGIA PR;PR;manual_ouvidoria_dominante;UF dominante na ouvidoria.
+RGE;RGE;RS;ouvidoria_dominante;"UF dominante=RS; share=0.9994; total=154244"
+RGE SUL;RGE SUL;RS;ouvidoria_dominante;"UF dominante=RS; share=0.9993; total=22701"
+SULGIPE;SULGIPE;SE;manual_ouvidoria_dominante;Companhia sul-sergipana, concentrada em Sergipe.
+UHENPAL;UHENPAL;RS;manual_ouvidoria_dominante;UF dominante na ouvidoria.

@@ -1,0 +1,48 @@
+# Integração contínua: a cada push, reconstrói a base do zero, valida, estima e roda os testes.
+name: pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  construir-e-testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: python -m pip install -e ".[dev]"
+      - name: Rodar o pipeline do zero
+        run: python -m eletromob --refazer
+      - name: Testes e cobertura
+        run: python -m pytest --cov=eletromob --cov-report=term-missing
+      - name: Publicar relatório e painel como artefatos
+        uses: actions/upload-artifact@v4
+        with:
+          name: saidas-pipeline
+          path: |
+            dados/final/
+            site/index.html
+
+  publicar-site:
+    needs: construir-e-testar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e . && python -m eletromob --refazer
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+      - uses: actions/deploy-pages@v4

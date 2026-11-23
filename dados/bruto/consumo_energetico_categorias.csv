@@ -1,0 +1,21 @@
+categoria,vetor,eficiencia,unidade_eficiencia,fonte
+automovel,gasolina,12,km/l,Inmetro/PBEV (2024)
+automovel,etanol,9,km/l,Inmetro/PBEV (2024)
+automovel,eletricidade,6.20,km/kWh,EPE/PBEV (2024)
+automovel,gnv,13.2,km/m3,a confirmar
+automovel,diesel,12,km/l,a confirmar (assumido igual à gasolina)
+comercial_leve,gasolina,10,km/l,a confirmar
+comercial_leve,etanol,7.5,km/l,a confirmar
+comercial_leve,diesel,9,km/l,ICCT/ANP (2023)
+comercial_leve,eletricidade,4.55,km/kWh,EPE/Inmetro (2024)
+comercial_leve,gnv,11,km/m3,a confirmar
+caminhao,diesel,3,km/l,a confirmar
+caminhao,eletricidade,1.55,km/kWh,a confirmar
+caminhao,gnv,5,km/m3,a confirmar
+caminhao,gasolina,3,km/l,a confirmar (assumido igual ao diesel)
+caminhao,etanol,3,km/l,a confirmar (assumido igual ao diesel)
+onibus,diesel,2.6,km/l,a confirmar
+onibus,eletricidade,1.29,km/kWh,a confirmar
+onibus,gnv,3,km/m3,a confirmar
+onibus,gasolina,2.6,km/l,a confirmar (assumido igual ao diesel)
+onibus,etanol,2.6,km/l,a confirmar (assumido igual ao diesel)
