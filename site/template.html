@@ -4,188 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Observatório da Eletromobilidade</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Adoção de veículos elétricos nas 27 unidades da federação brasileiras e os fatores associados: incentivo de IPVA, renda e infraestrutura de recarga.">
-<meta name="theme-color" content="#1c5ea6">
+<meta name="theme-color" content="#fbfaf6">
 <meta property="og:title" content="Observatório da Eletromobilidade">
 <meta property="og:description" content="Veículos elétricos nas 27 UFs brasileiras: participação de mercado, incentivo de IPVA e recarga. Pipeline de dados reprodutível de um TCC da FGA/UnB.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c5ea6'/%3E%3Cpath d='M18 4 8 18h7l-2 10 10-14h-7z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbfaf6'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%231f3a5f'%3EOE%3C/text%3E%3C/svg%3E">
 <!-- Gerado por: python -m eletromob (não editar site/index.html; editar site/template.html) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-/* Layout: faixa de cabeçalho + seções empilhadas; mapa em grade de quadrados (um por UF) ao lado do painel do estado */
+/* Estilo de artigo acadêmico: papel, serifa, seções numeradas, figuras com legenda e fonte (ABNT), tabelas com fios horizontais */
 :root{
-  --bg:#f4f6f8; --surface:#ffffff; --ink:#15202b; --muted:#56616d; --line:#dde2e7;
-  --accent:#1c5ea6; --accent-ink:#ffffff; --accent-soft:#e4eef9;
-  --ok:#1d7f62; --ok-soft:#dff2ea; --warn:#9a5b00; --warn-soft:#fdf0d8; --err:#b42318; --err-soft:#fde4e1;
-  --s0:#e6eef8; --s1:#bcd2ee; --s2:#86aedc; --s3:#4d84c4; --s4:#1f5b9f; --s5:#0e3a6c;
-  --t-light:#15202b; --t-dark:#ffffff;
-  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
-  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --radius:10px;
+  --bg:#fbfaf6; --paper:#fbfaf6; --ink:#1d1d1b; --muted:#5d5b55; --line:#d8d4ca; --rule:#1d1d1b;
+  --accent:#1f3a5f; --accent-ink:#fbfaf6; --accent-soft:#e9ecf0;
+  --ok:#2f5d46; --warn:#8a5a00; --err:#9b2c1f;
+  --s0:#eef0f2; --s1:#cfd7e1; --s2:#a3b3c7; --s3:#6f88a6; --s4:#3f5c80; --s5:#1f3a5f;
+  --t-light:#1d1d1b; --t-dark:#fbfaf6;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f151c; --surface:#16202b; --ink:#e7edf3; --muted:#9aa7b4; --line:#2a3644;
-  --accent:#6fa8e8; --accent-ink:#0b1622; --accent-soft:#1a2c42;
-  --ok:#5cc4a0; --ok-soft:#173329; --warn:#f0b65a; --warn-soft:#3a2b12; --err:#ff8a7a; --err-soft:#3d1a16;
-  --s0:#1c2a3a; --s1:#22416a; --s2:#2d629e; --s3:#4a89cf; --s4:#86b5ea; --s5:#c6defa;
-  --t-light:#e7edf3; --t-dark:#0b1622; color-scheme:dark;
+  --bg:#161616; --paper:#161616; --ink:#e6e3dc; --muted:#a19d94; --line:#3a3833; --rule:#e6e3dc;
+  --accent:#9db4d3; --accent-ink:#161616; --accent-soft:#23272d;
+  --ok:#8cc0a2; --warn:#e2b46a; --err:#ee9a8c;
+  --s0:#24272b; --s1:#2f3f53; --s2:#40597a; --s3:#5f7ea4; --s4:#8fa9c9; --s5:#c9d6e6;
+  --t-light:#e6e3dc; --t-dark:#161616; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#0f151c; --surface:#16202b; --ink:#e7edf3; --muted:#9aa7b4; --line:#2a3644;
-  --accent:#6fa8e8; --accent-ink:#0b1622; --accent-soft:#1a2c42;
-  --ok:#5cc4a0; --ok-soft:#173329; --warn:#f0b65a; --warn-soft:#3a2b12; --err:#ff8a7a; --err-soft:#3d1a16;
-  --s0:#1c2a3a; --s1:#22416a; --s2:#2d629e; --s3:#4a89cf; --s4:#86b5ea; --s5:#c6defa;
-  --t-light:#e7edf3; --t-dark:#0b1622; color-scheme:dark;
+  --bg:#161616; --paper:#161616; --ink:#e6e3dc; --muted:#a19d94; --line:#3a3833; --rule:#e6e3dc;
+  --accent:#9db4d3; --accent-ink:#161616; --accent-soft:#23272d;
+  --ok:#8cc0a2; --warn:#e2b46a; --err:#ee9a8c;
+  --s0:#24272b; --s1:#2f3f53; --s2:#40597a; --s3:#5f7ea4; --s4:#8fa9c9; --s5:#c9d6e6;
+  --t-light:#e6e3dc; --t-dark:#161616; color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.topnav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topnav .wrap{display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
-.topnav .wrap::-webkit-scrollbar{display:none}
-.topnav .brand{font-family:var(--display);font-weight:600;font-size:15px;margin-right:auto;white-space:nowrap;color:var(--ink);text-decoration:none;padding-right:12px}
-.topnav a.lk{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap}
-.topnav a.lk:hover,.topnav a.lk.on{color:var(--ink);background:var(--accent-soft)}
-.topnav a.gh{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-left:6px;white-space:nowrap}
-.topnav a.gh:hover{border-color:var(--accent)}
-.topnav svg{width:15px;height:15px;fill:currentColor}
-@media (max-width:700px){.topnav .brand{display:none}}
-a{color:var(--accent)}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.01em}
-h2{font-size:22px;font-weight:600}
-h3{font-size:16px;font-weight:600}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6;margin:0;font-variant-numeric:oldstyle-nums proportional-nums}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prose{max-width:68ch}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,42px);font-weight:700;letter-spacing:-.005em}
+h2{font-size:24px}
+h2 .n{font-variant-numeric:lining-nums;margin-right:.45em;color:var(--muted);font-weight:400}
+h3{font-size:17px}
 p{margin:0}
-.num{font-variant-numeric:tabular-nums}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-header{padding-block:40px 28px;border-bottom:1px solid var(--line);background:var(--surface)}
-header .lede{max-width:62ch;color:var(--muted);margin-top:12px;font-size:16px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.kpi{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
-.kpi .v{font-family:var(--display);font-size:28px;font-weight:600}
-.kpi .l{font-size:13px;color:var(--muted)}
-section{padding-block:36px;border-bottom:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.sec-head p{color:var(--muted);max-width:60ch;margin-top:6px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
-.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 12px;cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-select,input[type=number]{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
-label.inline{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+a{color:var(--accent);text-underline-offset:2px}
+.num,table,.fig-num{font-variant-numeric:lining-nums tabular-nums}
+.sc{font-variant:small-caps;letter-spacing:.04em;text-transform:lowercase}
+/* navegação */
+.topnav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:2px 18px;height:46px;overflow-x:auto;scrollbar-width:none;font-family:var(--sans);font-size:14px}
+.topnav .wrap::-webkit-scrollbar{display:none}
+.topnav .brand{font-family:var(--serif);font-style:italic;margin-right:auto;white-space:nowrap;color:var(--ink);text-decoration:none;padding-right:10px}
+.topnav a.lk{color:var(--muted);text-decoration:none;white-space:nowrap;padding:2px 0;border-bottom:1px solid transparent}
+.topnav a.lk:hover,.topnav a.lk.on{color:var(--ink);border-bottom-color:var(--ink)}
+.topnav a.gh{color:var(--accent);white-space:nowrap}
+@media (max-width:700px){.topnav .brand{display:none}}
+/* folha de rosto */
+header{padding-block:56px 36px;text-align:center}
+header .inst{font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+header h1{margin-top:18px}
+header .sub{font-style:italic;font-size:19px;color:var(--muted);margin-top:8px}
+header .autor{margin-top:22px;font-size:16px}
+header .autor small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.resumo{max-width:70ch;margin:34px auto 0;text-align:justify;hyphens:auto;font-size:16px}
+.resumo b{font-variant:small-caps;letter-spacing:.05em;text-transform:lowercase;font-size:17px}
+.sintese{max-width:760px;margin:30px auto 0;border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.sintese>div{padding:12px 8px}
+.sintese>div+div{border-left:1px solid var(--line)}
+.sintese .v{font-size:26px;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.sintese .l{font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.35}
+/* seções */
+section{padding-block:44px;border-top:1px solid var(--line)}
+.sec-head{margin-bottom:22px}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:68ch}
+/* controles: abas de texto */
+.controls{font-family:var(--sans);font-size:14px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px 16px}
+.seg button{font:inherit;border:0;background:none;color:var(--muted);padding:2px 0;cursor:pointer;border-bottom:1.5px solid transparent}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.seg button:disabled{opacity:.4;cursor:default}
+.seg-label{color:var(--muted);margin-right:10px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select,input[type=number]{font-family:var(--sans);font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink)}
 input[type=range]{accent-color:var(--accent);width:180px;max-width:100%}
-.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+/* figuras */
+figure{margin:0}
+.fig-cap{font-family:var(--sans);font-size:14px;line-height:1.4;margin-bottom:10px;text-align:left}
+.fig-cap b{font-weight:600}
+.fig-src{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:18px}
+.panel{border-top:1.5px solid var(--rule);padding-top:14px}
 /* mapa */
-.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:470px}
-.tile{aspect-ratio:1;max-width:100%;border:0;border-radius:6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;transition:transform .12s}
-.tile b{font-family:var(--display);font-size:clamp(11px,2.4vw,15px);font-weight:600}
-.tile span{font-size:clamp(9px,1.8vw,11px);opacity:.9}
-.tile:hover{transform:scale(1.06)}
-.tile[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:1px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12px;color:var(--muted)}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
-.yearrow{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)}
-/* painel estado */
-.uf-name{font-family:var(--display);font-size:26px;font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px}
-.fact .v{font-family:var(--display);font-size:20px;font-weight:600}
-.fact .l{font-size:12px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.chip.on{background:var(--ok-soft);color:var(--ok);border-color:transparent;font-weight:600}
-.chip.na{border-style:dashed}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;max-width:440px}
+.tile{aspect-ratio:1;border:0;border-radius:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;font-family:var(--sans)}
+.tile b{font-size:clamp(11px,2.3vw,14px);font-weight:600}
+.tile span{font-size:clamp(9px,1.8vw,11px);font-variant-numeric:lining-nums tabular-nums}
+.tile[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+.yearrow{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:var(--sans);font-size:14px;color:var(--muted)}
+/* painel da UF */
+.uf-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.uf-name{font-size:26px;font-weight:600}
+.uf-reg{font-style:italic;color:var(--muted);font-size:15px}
+.facts{width:100%;margin:14px 0 6px;border-collapse:collapse;font-size:15px}
+.facts td{padding:3px 0;border-bottom:1px dotted var(--line)}
+.facts td:last-child{text-align:right;font-weight:600}
+.subhead{margin-top:24px}
 .chart{width:100%;height:auto;display:block;overflow:visible}
-.chart text{fill:var(--muted);font-size:12px;font-family:var(--body)}
-.subhead{margin-top:20px;margin-bottom:6px;font-size:13px;font-weight:600}
-.note{font-size:12px;color:var(--muted);margin-top:8px}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%)}
+.chart text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 .chartbox{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--paper);color:var(--ink);border:1px solid var(--rule);font-family:var(--sans);font-size:12.5px;padding:4px 7px;white-space:nowrap;transform:translate(-50%,-115%)}
+.ipva-row{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13px;text-align:center;margin-top:4px}
+.ipva-row th{font-weight:400;color:var(--muted);border-bottom:1px solid var(--rule);padding:3px 0;cursor:default}
+.ipva-row td{padding:5px 0;border-bottom:1px solid var(--line)}
+.ipva-row .ip-s{color:var(--ok);font-weight:600}
+.ipva-row .ip-n{color:var(--muted)}
+.recleg{display:flex;gap:16px;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:4px}
+.recleg i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px}
 /* simulador */
-.banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:18px}
-.banner b{font-weight:600}
-.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
-.field>span{font-size:13px;font-weight:600}
-.field small{color:var(--muted);font-size:12px}
-.result .big{font-family:var(--display);font-size:clamp(32px,5vw,44px);font-weight:700}
-.result .arrow{color:var(--muted);font-size:20px;margin:0 6px}
-.bars{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13px}
-.bar .track{height:14px;background:var(--accent-soft);border-radius:4px;overflow:hidden}
-.bar .fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0}
-.bar .fill.est{background:var(--ok)}
-.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.linkbtn{font:inherit;font-size:13px;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
-.recleg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:2px}
-.recleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
-.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-/* tabela */
-.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
-th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-th{font-weight:600;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap;background:var(--surface)}
-#rankTable td:first-child,#rankTable th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
-#rankTable tbody tr:hover td:first-child{background:var(--accent-soft)}
+.aviso{border-left:3px solid var(--warn);padding:6px 0 6px 12px;font-family:var(--sans);font-size:14px;color:var(--warn);margin-bottom:18px}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;margin-top:6px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;font-family:var(--sans)}
+.field>span{font-size:14px;font-weight:600}
+.field small{color:var(--muted);font-size:13px;line-height:1.4}
+.result .big{font-size:clamp(30px,4.6vw,40px);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.result .arrow{color:var(--muted);font-size:22px;margin:0 8px}
+.result .novo{color:var(--accent)}
+#simDelta{margin-top:6px;font-size:16px}
+.bars{margin-top:18px;display:flex;flex-direction:column;gap:8px;font-family:var(--sans)}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.bar .track{height:10px;background:var(--accent-soft)}
+.bar .fill{height:100%;background:var(--muted)}
+.bar .fill.est{background:var(--accent)}
+.bar>span:last-child{text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.eq{margin-top:20px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.eq .eqn{float:right;color:var(--muted);font-variant-numeric:lining-nums}
+.eq i{font-style:italic}
+.linkbtn{font-family:var(--sans);font-size:14px;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+.note{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45}
+/* tabelas (fios horizontais, estilo booktabs) */
+.tablebox{overflow-x:auto}
+table.bk{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px}
+table.bk thead th{border-top:1.5px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:600;padding:7px 10px;text-align:right;white-space:nowrap;vertical-align:bottom}
+table.bk td{padding:5px 10px;text-align:right;vertical-align:top}
+table.bk tbody tr:last-child td{border-bottom:1.5px solid var(--rule)}
+table.bk th.l,table.bk td.l{text-align:left}
+#rankTable{min-width:700px}
+#rankTable th{cursor:pointer;user-select:none}
+#rankTable th[aria-sort]::after{content:" ↓";font-weight:400}
+#rankTable th[aria-sort="ascending"]::after{content:" ↑"}
+#rankTable tbody tr{cursor:pointer}
+#rankTable tbody tr:hover td{background:var(--accent-soft)}
+#rankTable td:first-child,#rankTable th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
 tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 th:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-th[aria-sort]::after{content:" ▾";color:var(--accent)}
-th[aria-sort="ascending"]::after{content:" ▴"}
-tbody tr:hover{background:var(--accent-soft)}
-tbody tr{cursor:pointer}
-.pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600}
-.pill.on{background:var(--ok-soft);color:var(--ok)}
-.pill.off{background:var(--bg);color:var(--muted)}
-.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:14px}
+.ok{color:var(--ok)} .err{color:var(--err);font-weight:600} .warn{color:var(--warn);font-weight:600} .mut{color:var(--muted)}
+.q-summary{font-size:16px;margin-bottom:20px;max-width:70ch}
+.q-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
+#qRegras{min-width:560px}
+#qRegras td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:nowrap}
+.etapas{font-family:var(--sans);font-size:14px;margin:8px 0 0;padding-left:20px}
+.etapas li+li{margin-top:2px}
+/* sobre / referências */
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;font-size:15.5px}
 .about h3{margin-bottom:8px}
-.about ul{margin:0;padding-left:18px;color:var(--muted)}
-.about li+li{margin-top:4px}
-.q-summary{display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:18px;font-size:14px;color:var(--muted)}
-.q-summary b{color:var(--ink);font-family:var(--display);font-size:20px;font-weight:600;margin-right:4px}
-.q-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
-.q-table{min-width:560px}
-.q-table td,.q-table th{text-align:left;vertical-align:top}
-.q-table td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap}
-.pill.fail{background:var(--warn-soft);color:var(--warn)}
-.pill.err{background:var(--err-soft);color:var(--err)}
-.q-table tbody tr{cursor:default}
-.q-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-top:14px}
-.q-flow span.step{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--surface);color:var(--ink)}
-@media (max-width:860px){.q-grid{grid-template-columns:minmax(0,1fr)}}
-footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
-footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
-@media (max-width:860px){.grid2,.sim{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:110px minmax(0,1fr) 60px}}
-@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+.about ul{margin:0;padding-left:18px}
+.about li+li{margin-top:5px}
+.cite{margin-top:30px;padding:14px 18px;border-left:3px solid var(--line);font-size:15.5px;max-width:80ch}
+.cite h3{margin-bottom:6px}
+footer{padding-block:26px 46px;border-top:1.5px solid var(--rule);font-family:var(--sans);color:var(--muted);font-size:13.5px}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px}
+@media (max-width:860px){.grid2,.sim,.q-grid{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.sintese{grid-template-columns:repeat(2,minmax(0,1fr))}.sintese>div:nth-child(3){border-left:0}.sintese>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:480px){body{font-size:16px}header{padding-top:36px}.resumo{text-align:left}}
 </style>
-
 </head>
 <body>
 <nav class="topnav" aria-label="Seções"><div class="wrap">
   <a class="brand" href="#topo">Observatório da Eletromobilidade</a>
-  <a class="lk" href="#mapa">Mapa</a><a class="lk" href="#simulador">Simulador</a><a class="lk" href="#ranking">Ranking</a><a class="lk" href="#qualidade">Qualidade</a><a class="lk" href="#sobre">Sobre</a>
-  <a class="gh" href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Código</a>
+  <a class="lk" href="#mapa">1 Mapa</a><a class="lk" href="#simulador">2 Simulador</a><a class="lk" href="#ranking">3 Ranking</a><a class="lk" href="#qualidade">4 Qualidade dos dados</a><a class="lk" href="#sobre">5 Métodos</a>
+  <a class="gh" href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade" target="_blank" rel="noopener">Código-fonte ↗</a>
 </div></nav>
+
 <header id="topo">
   <div class="wrap">
-    <p class="eyebrow">TCC · Engenharia de Software · FGA/UnB</p>
+    <p class="inst">Universidade de Brasília · Faculdade UnB Gama · Engenharia de Software</p>
     <h1>Observatório da Eletromobilidade</h1>
-    <p class="lede">Como os veículos elétricos avançam em cada unidade da federação e quais fatores acompanham essa adoção: incentivo de IPVA, renda e infraestrutura de recarga. Dados de 2006 a 2024 para as 27 UFs.</p>
-    <div class="kpis">
-      <div class="kpi"><div class="v num" id="k1">–</div><div class="l">VEs licenciados no Brasil em 2024</div></div>
-      <div class="kpi"><div class="v num" id="k2">–</div><div class="l">dos licenciamentos de 2024 foram de VEs</div></div>
-      <div class="kpi"><div class="v num" id="k3">–</div><div class="l">UFs com incentivo de IPVA em 2024</div></div>
-      <div class="kpi"><div class="v num" id="k4">–</div><div class="l">pontos públicos de recarga (fev/2026)</div></div>
+    <p class="sub">Veículos elétricos e incentivos governamentais nas unidades da federação brasileiras</p>
+    <p class="autor">Marco Tulio Soares de Deus<small>Orientação: Profa. Paula Meyer Soares · Coorientação: Prof. Celso Vila Nova de Souza Júnior</small></p>
+    <p class="resumo"><b>Resumo.</b> Este observatório acompanha a participação dos veículos elétricos (VEs) nos licenciamentos de cada uma das 27 unidades da federação entre 2006 e 2024 e os fatores associados a ela: o incentivo de IPVA, a renda e a infraestrutura de recarga. Os dados são reconstruídos a partir das fontes originais por um pipeline reprodutível, validados regra a regra e usados para estimar um modelo em painel com efeitos fixos. Material complementar do Trabalho de Conclusão de Curso.</p>
+    <div class="sintese" aria-label="Indicadores-síntese">
+      <div><div class="v" id="k1">–</div><div class="l">VEs licenciados no Brasil em 2024</div></div>
+      <div><div class="v" id="k2">–</div><div class="l">participação dos VEs nos licenciamentos de 2024</div></div>
+      <div><div class="v" id="k3">–</div><div class="l">UFs com incentivo de IPVA em 2024</div></div>
+      <div><div class="v" id="k4">–</div><div class="l">pontos públicos de recarga (fev. 2026)</div></div>
     </div>
   </div>
 </header>
@@ -193,43 +212,46 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
 <main>
 <section id="mapa">
   <div class="wrap">
-    <div class="sec-head">
-      <div><h2>Mapa das unidades da federação</h2><p>Cada quadrado é uma UF, na posição aproximada do mapa. Clique em uma UF para ver os detalhes ao lado.</p></div>
-      <div class="controls">
-        <div class="seg" role="group" aria-label="Indicador do mapa" id="metricSeg">
-          <button type="button" data-m="share" aria-pressed="true">Participação</button>
-          <button type="button" data-m="per10k" aria-pressed="false">VEs por 10 mil hab.</button>
-          <button type="button" data-m="rec" aria-pressed="false">Recarga por 100 km²</button>
-          <button type="button" data-m="ipva" aria-pressed="false">IPVA</button>
-        </div>
-      </div>
-    </div>
+    <div class="sec-head prose"><h2><span class="n">1</span>Distribuição entre as unidades da federação</h2><p>Cada quadrado representa uma UF, em posição aproximada à do mapa do Brasil. Selecione uma UF para ver sua série histórica.</p></div>
+    <div class="controls"><span class="seg-label">Indicador:</span><div class="seg" role="group" aria-label="Indicador do mapa" id="metricSeg">
+      <button type="button" data-m="share" aria-pressed="true">participação</button>
+      <button type="button" data-m="per10k" aria-pressed="false">VEs por 10 mil hab.</button>
+      <button type="button" data-m="rec" aria-pressed="false">recarga por 100 km²</button>
+      <button type="button" data-m="ipva" aria-pressed="false">incentivo de IPVA</button>
+    </div></div>
     <div class="grid2">
-      <div>
+      <figure class="panel">
+        <figcaption class="fig-cap"><b class="fig-num">Figura 1</b> – <span id="mapCap">Participação dos VEs nos licenciamentos, por UF</span></figcaption>
         <div class="tiles" id="tiles" role="group" aria-label="Unidades da federação"></div>
         <div class="yearrow" id="yearRow"><label for="year">Ano</label><input type="range" id="year" min="2006" max="2024" step="1" value="2024"><b class="num" id="yearLbl">2024</b></div>
         <div class="legend" id="legend"></div>
-        <p class="note" id="mapNote"></p>
-      </div>
-      <div class="card" id="ufPanel" aria-live="polite">
-        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap">
-          <div><p class="eyebrow" id="ufRegion">–</p><div class="uf-name" id="ufName">–</div></div>
+        <p class="fig-src"><span id="mapNote"></span> Fonte: elaboração própria com dados da ANFAVEA/Renavam, IBGE e ABVE.</p>
+      </figure>
+      <div class="panel" id="ufPanel" aria-live="polite">
+        <div class="uf-top">
+          <div><div class="uf-name" id="ufName">–</div><div class="uf-reg" id="ufRegion">–</div></div>
           <select id="ufSel" aria-label="Escolher unidade da federação"></select>
         </div>
-        <div class="facts">
-          <div class="fact"><div class="v num" id="fShare">–</div><div class="l">participação em 2024</div></div>
-          <div class="fact"><div class="v num" id="fVe">–</div><div class="l">VEs licenciados em 2024</div></div>
-          <div class="fact"><div class="v num" id="fRank">–</div><div class="l">posição entre as 27 UFs</div></div>
-        </div>
-        <p class="subhead">Participação dos VEs nos licenciamentos (%)</p>
-        <div class="chartbox"><svg class="chart" id="lineChart" viewBox="0 0 520 210" role="img" aria-label="Participação ao longo do tempo"></svg><div class="tip" id="lineTip" hidden></div></div>
-        <div class="legend" style="margin-top:4px"><span><i style="background:var(--accent)"></i><span id="lgUf">UF</span></span><span><i style="background:var(--muted);height:3px;vertical-align:3px"></i>Brasil</span></div>
-        <p class="subhead">Incentivo de IPVA para VEs</p>
-        <div class="chips" id="ipvaChips"></div>
-        <p class="subhead">Pontos públicos e semipúblicos de recarga</p>
-        <div class="chartbox"><svg class="chart" id="recChart" viewBox="0 0 520 150" role="img" aria-label="Pontos de recarga por ano"></svg></div>
-        <div class="recleg"><span><i style="background:var(--accent);opacity:.45"></i>estimado</span><span><i style="background:var(--ok)"></i>observado</span></div>
-        <p class="note">2021 a 2025: estimativa (total nacional repartido pela participação da UF nas vendas de VEs). 2026: contagem observada no painel ABVE Data, fevereiro.</p>
+        <table class="facts num"><tbody>
+          <tr><td>Participação dos VEs em 2024</td><td id="fShare">–</td></tr>
+          <tr><td>VEs licenciados em 2024</td><td id="fVe">–</td></tr>
+          <tr><td>Posição entre as 27 UFs</td><td id="fRank">–</td></tr>
+        </tbody></table>
+        <figure class="subhead">
+          <figcaption class="fig-cap"><b class="fig-num">Figura 2</b> – Participação dos VEs nos licenciamentos (%), <span id="lgUf">UF</span> e Brasil, 2012–2024</figcaption>
+          <div class="chartbox"><svg class="chart" id="lineChart" viewBox="0 0 520 210" role="img" aria-label="Participação ao longo do tempo"></svg><div class="tip" id="lineTip" hidden></div></div>
+          <div class="legend" style="margin-top:4px"><span><i style="background:var(--accent);border-color:var(--accent)"></i><span id="lgUf2">UF</span></span><span><i style="background:none;border:0;border-top:2px dashed var(--muted);height:0;vertical-align:4px"></i>Brasil</span></div>
+        </figure>
+        <figure class="subhead">
+          <figcaption class="fig-cap"><b class="fig-num">Quadro 1</b> – Incentivo de IPVA para VEs, por ano</figcaption>
+          <table class="ipva-row" id="ipvaChips"></table>
+        </figure>
+        <figure class="subhead">
+          <figcaption class="fig-cap"><b class="fig-num">Figura 3</b> – Pontos públicos e semipúblicos de recarga</figcaption>
+          <div class="chartbox"><svg class="chart" id="recChart" viewBox="0 0 520 150" role="img" aria-label="Pontos de recarga por ano"></svg></div>
+          <div class="recleg"><span><i style="background:var(--s2)"></i>estimado</span><span><i style="background:var(--accent)"></i>observado</span></div>
+          <p class="fig-src">Nota: 2021 a 2025 são estimativas (total nacional repartido pela participação da UF nas vendas de VEs); 2026 é a contagem observada em fevereiro. Fonte: ABVE Data e Tupi Mobilidade.</p>
+        </figure>
       </div>
     </div>
   </div>
@@ -237,22 +259,22 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
 
 <section id="simulador">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Simulador de políticas</h2><p>Quanto a participação dos VEs em 2024 mudaria, segundo o modelo econométrico, se a UF mudasse a política de IPVA ou ampliasse a rede de recarga.</p></div></div>
-    <div class="banner" id="provBanner" hidden><b>Coeficientes provisórios.</b><span id="provText"></span></div>
+    <div class="sec-head prose"><h2><span class="n">2</span>Simulação de políticas</h2><p>Variação da participação dos VEs em 2024 que o modelo econométrico associa a uma mudança na política de IPVA ou à ampliação da rede de recarga da UF.</p></div>
+    <p class="aviso" id="provBanner" hidden><b>Coeficientes provisórios.</b><span id="provText"></span></p>
     <div class="sim">
-      <div class="card">
-        <div class="field"><span>Coeficientes do modelo</span>
+      <div class="panel">
+        <div class="field"><span>Coeficientes</span>
           <div class="seg" role="group" aria-label="Origem dos coeficientes" id="simFonte">
-            <button type="button" data-f="stata" aria-pressed="true">Artigo (Stata)</button>
-            <button type="button" data-f="pipeline" aria-pressed="false">Pipeline (Python)</button>
+            <button type="button" data-f="stata" aria-pressed="true">modelo principal (Stata)</button>
+            <button type="button" data-f="pipeline" aria-pressed="false">reestimação (Python)</button>
           </div>
           <small id="simFonteTxt"></small>
         </div>
         <div class="field"><span>Unidade da federação</span><select id="simUf" aria-label="UF do simulador"></select></div>
         <div class="field"><span>IPVA para veículos elétricos</span>
           <div class="seg" role="group" aria-label="Política de IPVA" id="simIpva">
-            <button type="button" data-v="0" aria-pressed="true">Sem incentivo</button>
-            <button type="button" data-v="1" aria-pressed="false">Com isenção ou redução</button>
+            <button type="button" data-v="0" aria-pressed="true">sem incentivo</button>
+            <button type="button" data-v="1" aria-pressed="false">com isenção ou redução</button>
           </div>
           <small id="simIpvaNow"></small>
         </div>
@@ -261,17 +283,17 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
           <small id="simDens"></small>
         </div>
       </div>
-      <div class="card result">
-        <p class="eyebrow">Participação dos VEs nos licenciamentos, 2024</p>
-        <div><span class="big num" id="simBase">–</span><span class="arrow">→</span><span class="big num" id="simNew" style="color:var(--ok)">–</span></div>
-        <p id="simDelta" class="num" style="margin-top:6px"></p>
-        <p style="margin-top:6px"><button type="button" class="linkbtn" id="simReset" hidden>Voltar ao observado</button></p>
+      <div class="panel result">
+        <p class="fig-cap"><b>Participação dos VEs nos licenciamentos, 2024</b> (observada → simulada)</p>
+        <div><span class="big" id="simBase">–</span><span class="arrow">→</span><span class="big novo" id="simNew">–</span></div>
+        <p id="simDelta" class="num"></p>
+        <p style="margin-top:6px"><button type="button" class="linkbtn" id="simReset" hidden>voltar ao observado</button></p>
         <div class="bars">
-          <div class="bar"><span>Observado</span><div class="track"><div class="fill" id="barObs"></div></div><span class="num" id="barObsV"></span></div>
-          <div class="bar"><span>Simulado</span><div class="track"><div class="fill est" id="barSim"></div></div><span class="num" id="barSimV"></span></div>
+          <div class="bar"><span>Observada</span><div class="track"><div class="fill" id="barObs"></div></div><span id="barObsV"></span></div>
+          <div class="bar"><span>Simulada</span><div class="track"><div class="fill est" id="barSim"></div></div><span id="barSimV"></span></div>
         </div>
-        <div class="formula" id="formula"></div>
-        <p class="note">O simulador aplica os coeficientes estimados à participação observada em 2024. É uma associação estatística, não uma previsão causal: estados que adotam o incentivo podem diferir dos demais em outros aspectos.</p>
+        <div class="eq num" id="formula"></div>
+        <p class="note">Os coeficientes são aplicados à participação observada em 2024. Trata-se de uma associação estatística, não de um efeito causal: as UFs que adotam o incentivo podem diferir das demais em outros aspectos.</p>
       </div>
     </div>
   </div>
@@ -279,33 +301,37 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
 
 <section id="ranking">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Ranking das UFs</h2><p>Clique no cabeçalho para ordenar e na linha para abrir a UF no mapa.</p></div></div>
+    <div class="sec-head prose"><h2><span class="n">3</span>Ranking das unidades da federação</h2><p>Clique no cabeçalho de uma coluna para ordenar e numa linha para abrir a UF na Figura 1.</p></div>
+    <p class="fig-cap"><b class="fig-num">Tabela 1</b> – Indicadores de eletromobilidade por UF, 2024</p>
     <div class="tablebox">
-      <table id="rankTable">
+      <table class="bk" id="rankTable">
         <thead><tr>
-          <th data-k="n">UF</th><th data-k="r">Região</th>
-          <th data-k="share" aria-sort="descending">Participação 2024 (%)</th>
-          <th data-k="ve">VEs 2024</th><th data-k="per10k">VEs por 10 mil hab.</th>
-          <th data-k="rec">Recarga / 100 km² (2026)</th><th data-k="ipva">IPVA 2024</th>
+          <th data-k="n" class="l">UF</th><th data-k="r" class="l">Região</th>
+          <th data-k="share" aria-sort="descending">Participação (%)</th>
+          <th data-k="ve">VEs</th><th data-k="per10k">VEs por 10 mil hab.</th>
+          <th data-k="rec">Recarga / 100 km²*</th><th data-k="ipva">IPVA</th>
         </tr></thead>
         <tbody></tbody>
       </table>
     </div>
+    <p class="fig-src">* Contagem de fevereiro de 2026. Fonte: elaboração própria com dados da ANFAVEA/Renavam, IBGE, ABVE e legislação estadual.</p>
   </div>
 </section>
 
 <section id="qualidade">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Qualidade dos dados</h2><p>Este site é gerado por um pipeline reprodutível que reconstrói a base a partir dos arquivos das fontes, valida cada etapa e estima o modelo. Esta seção mostra o resultado da última execução.</p></div></div>
-    <div class="q-summary" id="qSummary"></div>
+    <div class="sec-head prose"><h2><span class="n">4</span>Qualidade dos dados</h2><p>Esta página é gerada por um pipeline que reconstrói a base a partir dos arquivos das fontes, valida cada etapa e estima o modelo. Os resultados abaixo são os da última execução.</p></div>
+    <p class="q-summary" id="qSummary"></p>
     <div class="q-grid">
-      <div class="tablebox"><table class="q-table" id="qRegras"><thead><tr><th>Código</th><th>Regra</th><th>Situação</th><th>Detalhe</th></tr></thead><tbody></tbody></table></div>
-      <div class="card">
-        <h3>Conferência com a base usada no Stata</h3>
-        <p class="note" style="margin-top:4px">Observações estado-ano de 2018 a 2024 comparadas uma a uma.</p>
-        <div class="tablebox" style="margin-top:10px;border:0"><table id="qConf" style="min-width:0"><thead><tr><th>Variável</th><th>Comparadas</th><th>Diferentes</th></tr></thead><tbody></tbody></table></div>
-        <h3 style="margin-top:18px">Etapas</h3>
-        <div class="q-flow"><span class="step">Arquivos brutos + hash</span>→<span class="step">Extração por fonte</span>→<span class="step">Variáveis</span>→<span class="step">Junção por UF e ano</span>→<span class="step">Validação</span>→<span class="step">Painel e modelo</span>→<span class="step">Site</span></div>
+      <div>
+        <p class="fig-cap"><b class="fig-num">Tabela 2</b> – Regras de validação do painel</p>
+        <div class="tablebox"><table class="bk" id="qRegras"><thead><tr><th class="l">Código</th><th class="l">Regra</th><th class="l">Situação</th><th class="l">Detalhe</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div>
+        <p class="fig-cap"><b class="fig-num">Tabela 3</b> – Conferência com a base usada no Stata, 2018–2024</p>
+        <table class="bk" id="qConf"><thead><tr><th class="l">Variável</th><th>Comparadas</th><th>Diferentes</th></tr></thead><tbody></tbody></table>
+        <h3 style="margin-top:26px">Etapas do pipeline</h3>
+        <ol class="etapas"><li>Conferência dos arquivos brutos (hash SHA-256)</li><li>Extração por fonte</li><li>Construção das variáveis</li><li>Junção por UF e ano</li><li>Validação</li><li>Painel e estimação do modelo</li><li>Geração desta página</li></ol>
       </div>
     </div>
   </div>
@@ -313,31 +339,35 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
 
 <section id="sobre">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Sobre os dados</h2></div></div>
+    <div class="sec-head prose"><h2><span class="n">5</span>Métodos e fontes</h2></div>
     <div class="about">
       <div><h3>Fontes</h3><ul>
-        <li>Licenciamentos de veículos: ANFAVEA / Renavam</li>
-        <li>População e área territorial: IBGE</li>
-        <li>Incentivos de IPVA: legislação estadual e Secretarias de Fazenda</li>
-        <li>Pontos de recarga: ABVE Data e Tupi Mobilidade</li>
+        <li>Licenciamentos de veículos: ANFAVEA / Renavam.</li>
+        <li>População e área territorial: IBGE.</li>
+        <li>Incentivos de IPVA: legislação estadual e Secretarias de Fazenda.</li>
+        <li>Pontos de recarga: ABVE Data e Tupi Mobilidade.</li>
       </ul></div>
       <div><h3>Indicadores</h3><ul>
-        <li><b>Participação</b>: VEs licenciados no ano ÷ total de veículos licenciados na UF.</li>
-        <li><b>VEs por 10 mil hab.</b>: VEs licenciados em 2024 ÷ população residente × 10.000.</li>
-        <li><b>Recarga por 100 km²</b>: pontos públicos e semipúblicos ÷ área da UF × 100.</li>
+        <li><i>Participação</i>: VEs licenciados no ano ÷ total de veículos licenciados na UF.</li>
+        <li><i>VEs por 10 mil hab.</i>: VEs licenciados em 2024 ÷ população × 10.000.</li>
+        <li><i>Recarga por 100 km²</i>: pontos públicos e semipúblicos ÷ área da UF × 100.</li>
       </ul></div>
       <div><h3>Modelo</h3><ul>
-        <li>Dados em painel das 27 UFs com efeitos fixos de estado e de ano.</li>
+        <li>Painel das 27 UFs com efeitos fixos de estado e de ano.</li>
         <li>Erros-padrão agrupados por estado e de Driscoll-Kraay.</li>
         <li id="modelSrc"></li>
       </ul></div>
+    </div>
+    <div class="cite">
+      <h3>Como citar</h3>
+      <p>DEUS, Marco Tulio Soares de. <i>Observatório da Eletromobilidade</i>. Brasília: Faculdade UnB Gama, Universidade de Brasília, 2026. Disponível em: https://marcotuliosoares.github.io/observatorio-eletromobilidade/. Acesso em: <span id="hoje"></span>.</p>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">Marco Tulio Soares de Deus · Trabalho de Conclusão de Curso em Engenharia de Software, Faculdade UnB Gama · Orientação: Profa. Paula Meyer Soares e Prof. Celso Vila Nova de Souza Júnior
-  <div class="links"><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade" target="_blank" rel="noopener">Código-fonte e dados no GitHub</a><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade/blob/main/dados/final/relatorio_validacao.md" target="_blank" rel="noopener">Relatório de validação completo</a><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade/tree/main/dados/final" target="_blank" rel="noopener">Baixar o painel (CSV, Parquet, Stata)</a></div></div></footer>
+<footer><div class="wrap">Trabalho de Conclusão de Curso em Engenharia de Software · Faculdade UnB Gama, Universidade de Brasília · 2026
+  <div class="links"><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade" target="_blank" rel="noopener">Código-fonte e dados</a><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade/blob/main/dados/final/relatorio_validacao.md" target="_blank" rel="noopener">Relatório de validação completo</a><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade/tree/main/dados/final" target="_blank" rel="noopener">Painel em CSV, Parquet e Stata</a></div></div></footer>
 
 <script>
 /* ===== Dados (gerados a partir da base consolidada do TCC) ===== */
@@ -410,7 +440,7 @@ function renderMap(){
     const el = tileEls[u.s], v = vals[i];
     let bg, fg;
     if (v==null){ bg="var(--line)"; fg="var(--muted)"; }
-    else if (isIpva){ bg = v===1 ? "var(--ok)" : "var(--s0)"; fg = v===1 ? "var(--surface)" : "var(--t-light)"; }
+    else if (isIpva){ bg = v===1 ? "var(--s5)" : "var(--s0)"; fg = v===1 ? "var(--t-dark)" : "var(--t-light)"; }
     else { const k=classOf(v,b); bg=`var(${RAMP[k]})`; fg = k>=3 ? "var(--t-dark)" : "var(--t-light)"; }
     el.style.background=bg; el.style.color=fg;
     el.querySelector("span").textContent = v==null ? "s/d" : isIpva ? (v===1?"sim":"não") : fmt(v,dec);
@@ -420,7 +450,7 @@ function renderMap(){
   });
   const lg = document.getElementById("legend");
   if (isIpva){
-    lg.innerHTML = `<span><i style="background:var(--ok)"></i>com isenção ou redução</span><span><i style="background:var(--s0);border:1px solid var(--line)"></i>sem incentivo</span><span><i style="background:var(--line)"></i>sem dado</span>`;
+    lg.innerHTML = `<span><i style="background:var(--s5)"></i>com isenção ou redução</span><span><i style="background:var(--s0)"></i>sem incentivo</span><span><i style="background:var(--line)"></i>sem dado</span>`;
   } else {
     const unit = {share:"%",per10k:"",rec:""}[state.metric];
     const edges=[null,...b,null];
@@ -434,11 +464,16 @@ function renderMap(){
   const ye = document.getElementById("year"); ye.min = state.metric==="ipva" ? 2018 : 2006;
   if (state.metric==="ipva" && state.year<2018){ state.year=2018; ye.value=2018; }
   document.getElementById("yearLbl").textContent = state.year;
+  document.getElementById("mapCap").textContent = {
+    share:`Participação dos VEs nos licenciamentos (%), por UF, ${state.year}`,
+    per10k:"VEs licenciados por 10 mil habitantes, por UF, 2024",
+    rec:"Pontos públicos e semipúblicos de recarga por 100 km², por UF, fev. 2026",
+    ipva:`Incentivo de IPVA para VEs, por UF, ${state.year}`}[state.metric];
   document.getElementById("mapNote").textContent = {
-    share:`Participação dos VEs no total de veículos licenciados em ${state.year}. Faixas pelos sextis das 27 UFs.`,
-    per10k:"VEs licenciados em 2024 por 10 mil habitantes.",
-    rec:"Pontos públicos e semipúblicos de recarga por 100 km² de área, contagem de fevereiro de 2026.",
-    ipva:`Incentivo de IPVA para VEs em ${state.year}, segundo a codificação da base do TCC.`}[state.metric];
+    share:"Nota: faixas definidas pelos sextis das 27 UFs.",
+    per10k:"Nota: faixas definidas pelos sextis das 27 UFs.",
+    rec:"Nota: faixas definidas pelos sextis das 27 UFs.",
+    ipva:"Nota: codificação da variável DIPVA usada no modelo."}[state.metric];
 }
 document.querySelectorAll("#metricSeg button").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll("#metricSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -464,11 +499,12 @@ function lineChart(u){
     const t=el("text",{x:L-6,y:Y(v)+4,"text-anchor":"end"},svg); t.textContent=fmt(v,tk.step<1?1:0); }
   (W<420?[2012,2018,2024]:[2012,2015,2018,2021,2024]).forEach(y=>{const t=el("text",{x:X(y),y:H-8,"text-anchor":"middle"},svg); t.textContent=y;});
   const path=(arr)=>arr.map((v,i)=>`${i?"L":"M"}${X(yrs[i]).toFixed(1)},${Y(v).toFixed(1)}`).join("");
-  const area=el("path",{d:path(su)+`L${X(2024)},${Y(0)}L${X(x0)},${Y(0)}Z`,fill:"var(--accent)","fill-opacity":.10},svg);
-  el("path",{d:path(sb),fill:"none",stroke:"var(--muted)","stroke-width":2,"stroke-dasharray":"5 4"},svg);
-  el("path",{d:path(su),fill:"none",stroke:"var(--accent)","stroke-width":2.5,"stroke-linejoin":"round"},svg);
-  el("circle",{cx:X(2024),cy:Y(su[su.length-1]),r:4.5,fill:"var(--accent)",stroke:"var(--surface)","stroke-width":2},svg);
-  const lab=el("text",{x:X(2024)-8,y:Y(su[su.length-1])-10,"text-anchor":"end",style:"fill:var(--ink);font-weight:600"},svg); lab.textContent=fmt(su[su.length-1],1)+"%";
+  
+  el("path",{d:path(sb),fill:"none",stroke:"var(--muted)","stroke-width":1.5,"stroke-dasharray":"4 3"},svg);
+  el("path",{d:path(su),fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-linejoin":"round"},svg);
+  el("circle",{cx:X(2024),cy:Y(su[su.length-1]),r:3.5,fill:"var(--accent)"},svg);
+  el("line",{x1:L,x2:W-R,y1:Y(0),y2:Y(0),stroke:"var(--ink)","stroke-width":1},svg);
+  const lab=el("text",{x:X(2024)-8,y:Y(su[su.length-1])-10,"text-anchor":"end",style:"fill:var(--ink);font-weight:600;font-size:13px"},svg); lab.textContent=fmt(su[su.length-1],1)+"%";
   const guide=el("line",{y1:T,y2:H-B,stroke:"var(--muted)","stroke-width":1,opacity:0},svg);
   const hit=el("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"},svg);
   const tip=document.getElementById("lineTip");
@@ -486,7 +522,7 @@ function recChart(u){
   const bw=(W-L-R)/yrs.length, Y=v=>T+(1-v/max)*(H-T-B);
   for(let v=0;v<=max+1e-9;v+=tk.step){ el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--line)"},svg); const t=el("text",{x:L-6,y:Y(v)+4,"text-anchor":"end"},svg); t.textContent=fmtInt(v); }
   yrs.forEach((y,i)=>{ const x=L+i*bw+bw*0.18, w=bw*0.64, v=vals[i], obs=y===2026;
-    const r=el("rect",{x,y:Y(v),width:w,height:Math.max(0,Y(0)-Y(v)),rx:3,fill:obs?"var(--ok)":"var(--accent)","fill-opacity":obs?1:.45},svg);
+    const r=el("rect",{x,y:Y(v),width:w,height:Math.max(0,Y(0)-Y(v)),fill:obs?"var(--accent)":"var(--s2)"},svg);
     const ti=el("title",{},r); ti.textContent=`${y}: ${fmtInt(v)} pontos${obs?" (observado)":" (estimado)"}`;
     const t=el("text",{x:x+w/2,y:Y(v)-5,"text-anchor":"middle",style:"fill:var(--ink)"},svg); t.textContent=fmtInt(v);
     const ty=el("text",{x:x+w/2,y:H-7,"text-anchor":"middle"},svg); ty.textContent=y; });
@@ -499,12 +535,13 @@ ufSel.addEventListener("change",e=>selectUf(e.target.value,false));
 simUf.addEventListener("change",e=>selectUf(e.target.value,false));
 function renderPanel(){
   const u=bySig[state.uf];
-  document.getElementById("ufName").textContent=u.n; document.getElementById("ufRegion").textContent="Região "+u.r;
+  document.getElementById("ufName").textContent=u.n; document.getElementById("ufRegion").textContent="Região "+u.r; document.getElementById("lgUf2").textContent=u.s;
   document.getElementById("fShare").textContent=fmt(u.share,1)+"%"; document.getElementById("fVe").textContent=fmtInt(u.ve24);
   document.getElementById("fRank").textContent=u.rank+"º"; document.getElementById("lgUf").textContent=u.s;
   ufSel.value=u.s; simUf.value=u.s;
-  document.getElementById("ipvaChips").innerHTML=[2018,2019,2020,2021,2022,2023,2024].map(y=>{const v=u.ipva[String(y)];
-    return `<span class="chip ${v===1?"on":v==null?"na":""}">${y}${v===1?" · com incentivo":v==null?" · s/d":""}</span>`}).join("");
+  const anosIpva=[2018,2019,2020,2021,2022,2023,2024];
+  document.getElementById("ipvaChips").innerHTML="<thead><tr>"+anosIpva.map(y=>`<th>${y}</th>`).join("")+"</tr></thead><tbody><tr>"+
+    anosIpva.map(y=>{const v=u.ipva[String(y)]; return v===1?'<td class="ip-s">sim</td>':v==null?'<td class="ip-n">s/d</td>':'<td class="ip-n">não</td>';}).join("")+"</tr></tbody>";
   lineChart(u); recChart(u);
 }
 
@@ -524,14 +561,14 @@ function renderSim(){
   document.getElementById("simNew").textContent=fmt(novo,2)+"%";
   const extraVe=d/100*u.tot[idx(2024)];
   document.getElementById("simDelta").innerHTML = Math.abs(d)<0.005 ? "Sem mudança em relação ao observado." :
-    `<b>${d>0?"+":""}${fmt(d,2)} p.p.</b> · cerca de ${fmtInt(Math.abs(extraVe))} VEs ${d>0?"a mais":"a menos"} em 2024 (com o mesmo total de licenciamentos)`;
+    `Variação de <b>${d>0?"+":"−"}${fmt(Math.abs(d),2)} p.p.</b>, o equivalente a cerca de ${fmtInt(Math.abs(extraVe))} VEs ${d>0?"a mais":"a menos"} em 2024, mantido o total de licenciamentos.`;
   const m=niceMax(Math.max(base,novo)*1.1);
   document.getElementById("barObs").style.width=(base/m*100)+"%"; document.getElementById("barSim").style.width=(novo/m*100)+"%";
   document.getElementById("barObsV").textContent=fmt(base,2)+"%"; document.getElementById("barSimV").textContent=fmt(novo,2)+"%";
-  document.getElementById("formula").textContent =
-`Δ (p.p.) = 100 × [ ${fmt(MODELO.dipva,4)} × ΔIPVA + ${fmt(MODELO.recarga,5)} × Δrecarga/100 km² ]
-= 100 × [ ${fmt(MODELO.dipva,4)} × ${sim.ipva-cur} + ${fmt(MODELO.recarga,5)} × ${fmt(dDens,2)} ]
-= ${fmt(dIpva,2)} + ${fmt(dRec,2)} = ${fmt(dIpva+dRec,2)} p.p.`;
+  document.getElementById("formula").innerHTML =
+`<span class="eqn">(1)</span>Δ<i>mktsves</i> = 100 × (<i>β</i><sub>IPVA</sub> · Δ<i>IPVA</i> + <i>β</i><sub>rec</sub> · Δ<i>rec</i>)<br>
+= 100 × (${fmt(MODELO.dipva,4)} × ${sim.ipva-cur} + ${fmt(MODELO.recarga,5)} × ${fmt(dDens,2)})<br>
+= ${fmt(dIpva,2)} + ${fmt(dRec,2)} = <b>${fmt(dIpva+dRec,2)} p.p.</b>`;
   document.getElementById("simReset").hidden = (sim.ipva===cur && sim.pts===0);
 }
 document.querySelectorAll("#simIpva button").forEach(b=>b.addEventListener("click",()=>{sim.ipva=+b.dataset.v; renderSim();}));
@@ -546,6 +583,7 @@ function renderFonte(){
   document.getElementById("provText").textContent = " "+(MODELO.aviso||"");
   document.getElementById("simFonteTxt").textContent = MODELO.fonte;
   document.getElementById("modelSrc").textContent = "Coeficientes do simulador: "+MODELO.fonte+(MODELO.provisorio?" (provisórios).":".");
+  document.getElementById("simFonteTxt").textContent = MODELO.fonte+".";
 }
 document.querySelectorAll("#simFonte button").forEach(b=>b.addEventListener("click",()=>{ if(MODELOS[b.dataset.f]){ MODELO=MODELOS[b.dataset.f]; renderFonte(); renderSim(); } }));
 renderFonte();
@@ -555,24 +593,20 @@ renderFonte();
   const q = QUALIDADE; if(!q) return;
   const ok = q.regras.filter(r=>r.aprovada).length, erros = q.regras.filter(r=>!r.aprovada && r.severidade==="erro").length, alertas = q.regras.filter(r=>!r.aprovada && r.severidade!=="erro").length;
   document.getElementById("qSummary").innerHTML =
-    `<span><b class="num">${ok}/${q.regras.length}</b>regras aprovadas</span>`+
-    `<span><b class="num">${erros}</b>${erros===1?"erro":"erros"}</span>`+
-    `<span><b class="num">${alertas}</b>${alertas===1?"alerta":"alertas"}</span>`+
-    `<span><b class="num">${q.linhas}</b>linhas UF-ano</span>`+
-    `<span>Última execução: <b style="font-size:15px">${q.gerado_em}</b></span>`;
+    `Na última execução (${q.gerado_em}), <b class="num">${ok} de ${q.regras.length}</b> regras foram aprovadas, com <b class="num">${erros}</b> ${erros===1?"erro":"erros"} e <b class="num">${alertas}</b> ${alertas===1?"alerta":"alertas"}, num painel de <span class="num">${q.linhas}</span> observações UF-ano.`;
   const esc = t => String(t??"").replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   document.querySelector("#qRegras tbody").innerHTML = q.regras.map(r=>{
-    const pill = r.aprovada ? '<span class="pill on">aprovada</span>' : r.severidade==="erro" ? '<span class="pill err">falhou</span>' : '<span class="pill fail">atenção</span>';
-    return `<tr><td>${r.codigo}</td><td>${esc(r.regra)}</td><td>${pill}</td><td style="color:var(--muted)">${r.aprovada?"":esc(r.detalhe)}</td></tr>`;
+    const pill = r.aprovada ? '<span class="ok">aprovada</span>' : r.severidade==="erro" ? '<span class="err">falhou</span>' : '<span class="warn">atenção</span>';
+    return `<tr><td class="l">${r.codigo}</td><td class="l">${esc(r.regra)}</td><td class="l">${pill}</td><td class="l mut">${r.aprovada?"":esc(r.detalhe)}</td></tr>`;
   }).join("");
-  document.querySelector("#qConf tbody").innerHTML = q.conferencia.map(c=>`<tr><td>${esc(c.variavel)}</td><td>${c.comparadas}</td><td>${c.diferentes===0?'<span class="pill on">0</span>':'<span class="pill err">'+c.diferentes+'</span>'}</td></tr>`).join("");
+  document.querySelector("#qConf tbody").innerHTML = q.conferencia.map(c=>`<tr><td class="l">${esc(c.variavel)}</td><td>${c.comparadas}</td><td>${c.diferentes===0?'0':'<span class="err">'+c.diferentes+'</span>'}</td></tr>`).join("");
 })();
 
 /* ===== Ranking ===== */
 let sortK="share", sortDir=-1;
 function renderTable(){
   const rows=[...UFS].sort((a,b)=>{const x=a[sortK]??-1, y=b[sortK]??-1; return (typeof x==="string"? x.localeCompare(y,"pt-BR") : x-y)*sortDir;});
-  document.querySelector("#rankTable tbody").innerHTML=rows.map(u=>`<tr data-s="${u.s}" tabindex="0" aria-label="Abrir ${u.n} no mapa"><td>${u.n} <span style="color:var(--muted)">${u.s}</span></td><td>${u.r}</td><td>${fmt(u.share,2)}</td><td>${fmtInt(u.ve24)}</td><td>${fmt(u.per10k,1)}</td><td>${fmt(u.recDens,2)}</td><td>${u.ipva24===1?'<span class="pill on">com incentivo</span>':u.ipva24==null?'<span class="pill off">s/d</span>':'<span class="pill off">sem</span>'}</td></tr>`).join("");
+  document.querySelector("#rankTable tbody").innerHTML=rows.map(u=>`<tr data-s="${u.s}" tabindex="0" aria-label="Abrir ${u.n} no mapa"><td class="l">${u.n} <span class="mut">(${u.s})</span></td><td class="l">${u.r}</td><td>${fmt(u.share,2)}</td><td>${fmtInt(u.ve24)}</td><td>${fmt(u.per10k,1)}</td><td>${fmt(u.recDens,2)}</td><td>${u.ipva24===1?'sim':u.ipva24==null?'<span class="mut">s/d</span>':'<span class="mut">não</span>'}</td></tr>`).join("");
   document.querySelectorAll("#rankTable th").forEach(th=>{ if(th.dataset.k===sortK) th.setAttribute("aria-sort",sortDir<0?"descending":"ascending"); else th.removeAttribute("aria-sort"); });
 }
 document.querySelectorAll("#rankTable th").forEach(th=>{ th.tabIndex=0; th.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); th.click(); }}); });
@@ -588,6 +622,7 @@ document.querySelector("#rankTable tbody").addEventListener("keydown",e=>{ const
 /* ===== Seleção ===== */
 function selectUf(s){ state.uf=s; try{localStorage.setItem("obs-uf",s);}catch(e){} renderMap(); renderPanel(); resetSim(); }
 renderMap(); renderPanel(); resetSim(); renderTable();
+document.getElementById("hoje").textContent = new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"}).replace(" de "," ").replace(" de "," ");
 let rz; let lastW=innerWidth; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(innerWidth!==lastW){ lastW=innerWidth; const u=bySig[state.uf]; lineChart(u); recChart(u); } },150); });
 if ("IntersectionObserver" in window){
   const links=[...document.querySelectorAll(".topnav a.lk")];

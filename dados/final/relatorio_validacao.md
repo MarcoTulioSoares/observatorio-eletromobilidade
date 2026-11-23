@@ -1,6 +1,6 @@
 # Relatório de validação do painel
 
-Gerado em 23/11/2026 21:34.
+Gerado em 23/11/2026 21:51.
 
 | Código | Regra | Severidade | Situação | Detalhe |
 |---|---|---|---|---|
