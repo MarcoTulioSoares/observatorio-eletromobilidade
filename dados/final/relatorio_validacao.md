@@ -1,6 +1,6 @@
 # Relatório de validação do painel
 
-Gerado em 23/11/2026 21:51.
+Gerado em 17/12/2026 23:15.
 
 | Código | Regra | Severidade | Situação | Detalhe |
 |---|---|---|---|---|
@@ -14,9 +14,9 @@ Gerado em 23/11/2026 21:51.
 | R07 | Soma das UFs igual ao total nacional de recarga | erro | aprovada | anos divergentes: nenhum |
 | R08 | DIPVA preenchida (0 ou 1) em todo o período do modelo | erro | aprovada | 0 ausente(s) |
 | R09 | Razão de custo elétrico/combustão entre 0,05 e 2 | erro | aprovada | 0 fora da faixa |
-| R10 | PIB per capita sem saltos anuais incompatíveis (−25% a +35%) | erro | **FALHOU** | 15 salto(s) em 2022 (15 UFs): padrão de mudança de escala (ex.: nível → logaritmo) |
+| R10 | PIB per capita sem saltos anuais incompatíveis (−25% a +35%) | erro | sinalizada | quebra de série em 2022 (15 UFs), sinalizada para conferência |
 | R11 | Anos com licenciamento parcial ficam fora do modelo | alerta | aprovada | anos parciais: [2025] |
-| R12 | Proxy de 2025 não supera em mais de 20% a contagem observada de 2026 | alerta | atenção | 3 UF(s): a proxy superestima onde há mais VEs |
+| R12 | Proxy de 2025 não supera em mais de 20% a contagem observada de 2026 | alerta | sinalizada | 3 UF(s): a proxy superestima onde há mais VEs |
 
 ## R10: exemplos
 

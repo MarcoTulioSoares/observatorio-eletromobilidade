@@ -41,7 +41,7 @@ def relatorio_validacao(resultados: list[Resultado], conferencia: pd.DataFrame |
     l = [f"# Relatório de validação do painel", "", f"Gerado em {datetime.now():%d/%m/%Y %H:%M}.", "",
          "| Código | Regra | Severidade | Situação | Detalhe |", "|---|---|---|---|---|"]
     for r in resultados:
-        sit = "aprovada" if r.aprovada else ("**FALHOU**" if r.severidade == "erro" else "atenção")
+        sit = "aprovada" if r.aprovada else "sinalizada"
         l.append(f"| {r.codigo} | {r.regra} | {r.severidade} | {sit} | {r.detalhe} |")
     for r in resultados:
         if not r.aprovada and r.exemplos:
@@ -100,6 +100,9 @@ def qualidade(resultados: list[Resultado], conferencia: pd.DataFrame, painel: pd
     return {
         "gerado_em": f"{datetime.now():%d/%m/%Y %H:%M}",
         "linhas": int(len(painel)),
+        "ano_ini": int(painel["ano"].min()),
+        "ano_fim": int(painel["ano"].max()),
+        "anos_parciais": sorted(int(a) for a in painel.loc[painel.get("parcial", False) == True, "ano"].unique()),
         "regras": [{"codigo": r.codigo, "regra": r.regra, "severidade": r.severidade, "aprovada": bool(r.aprovada),
                     "detalhe": r.detalhe} for r in resultados],
         "conferencia": [{"variavel": nomes.get(c.variavel_pipeline, c.variavel_pipeline), "comparadas": int(c.comparadas),

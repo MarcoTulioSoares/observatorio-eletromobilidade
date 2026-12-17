@@ -1,7 +1,7 @@
 # Observatório da Eletromobilidade: pipeline de dados
 
 Pipeline reprodutível que constrói, valida e analisa o painel de adoção de veículos elétricos nas 27 unidades
-da federação brasileiras. Parte do Trabalho de Conclusão de Curso em Engenharia de Software (FGA/UnB) de
+da federação brasileiras. Parte do Trabalho de Conclusão de Curso em Engenharia de Software (FCTE/UnB) de
 Marco Tulio Soares de Deus.
 
 Com um comando, o pipeline:

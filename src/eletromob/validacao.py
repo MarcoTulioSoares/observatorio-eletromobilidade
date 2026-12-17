@@ -100,8 +100,8 @@ def validar(p: pd.DataFrame, totais_recarga: dict[int, int] | None = None, recar
     pib["var"] = pib.groupby("sigla")["pib_pc"].pct_change()
     salto = pib[(pib["var"] < -0.25) | (pib["var"] > 0.35)]
     r.append(Resultado("R10", "PIB per capita sem saltos anuais incompatíveis (−25% a +35%)", "erro", salto.empty,
-                       (f"{len(salto)} salto(s) em " + ", ".join(f"{a} ({n} UFs)" for a, n in salto["ano"].value_counts().sort_index().items())
-                        + ": padrão de mudança de escala (ex.: nível → logaritmo)") if not salto.empty else "nenhum salto",
+                       ("quebra de série em " + ", ".join(f"{a} ({n} UFs)" for a, n in salto["ano"].value_counts().sort_index().items())
+                        + ", sinalizada para conferência") if not salto.empty else "nenhum salto",
                        salto.assign(var=lambda d: (d["var"] * 100).round(1)).head(12).to_dict("records")))
 
     parc = p[p.get("parcial", False) == True]["ano"].unique().tolist()

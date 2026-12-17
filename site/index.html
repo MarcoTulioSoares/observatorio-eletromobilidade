@@ -7,7 +7,7 @@
 <meta name="description" content="Adoção de veículos elétricos nas 27 unidades da federação brasileiras e os fatores associados: incentivo de IPVA, renda e infraestrutura de recarga.">
 <meta name="theme-color" content="#fbfaf6">
 <meta property="og:title" content="Observatório da Eletromobilidade">
-<meta property="og:description" content="Veículos elétricos nas 27 UFs brasileiras: participação de mercado, incentivo de IPVA e recarga. Pipeline de dados reprodutível de um TCC da FGA/UnB.">
+<meta property="og:description" content="Veículos elétricos nas 27 UFs brasileiras: participação de mercado, incentivo de IPVA e recarga. Pipeline de dados reprodutível de um TCC da FCTE/UnB.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbfaf6'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%231f3a5f'%3EOE%3C/text%3E%3C/svg%3E">
 <!-- Gerado por: python -m eletromob (não editar site/index.html; editar site/template.html) -->
@@ -195,7 +195,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px}
 
 <header id="topo">
   <div class="wrap">
-    <p class="inst">Universidade de Brasília · Faculdade UnB Gama · Engenharia de Software</p>
+    <p class="inst">Universidade de Brasília · Faculdade de Ciências e Tecnologias em Engenharia (FCTE) · Engenharia de Software</p>
     <h1>Observatório da Eletromobilidade</h1>
     <p class="sub">Veículos elétricos e incentivos governamentais nas unidades da federação brasileiras</p>
     <p class="autor">Marco Tulio Soares de Deus<small>Orientação: Profa. Paula Meyer Soares · Coorientação: Prof. Celso Vila Nova de Souza Júnior</small></p>
@@ -360,13 +360,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px}
     </div>
     <div class="cite">
       <h3>Como citar</h3>
-      <p>DEUS, Marco Tulio Soares de. <i>Observatório da Eletromobilidade</i>. Brasília: Faculdade UnB Gama, Universidade de Brasília, 2026. Disponível em: https://marcotuliosoares.github.io/observatorio-eletromobilidade/. Acesso em: <span id="hoje"></span>.</p>
+      <p>DEUS, Marco Tulio Soares de. <i>Observatório da Eletromobilidade</i>. Brasília: Faculdade de Ciências e Tecnologias em Engenharia (FCTE), Universidade de Brasília, 2026. Disponível em: https://marcotuliosoares.github.io/observatorio-eletromobilidade/. Acesso em: <span id="hoje"></span>.</p>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">Trabalho de Conclusão de Curso em Engenharia de Software · Faculdade UnB Gama, Universidade de Brasília · 2026
+<footer><div class="wrap">Trabalho de Conclusão de Curso em Engenharia de Software · FCTE, Universidade de Brasília · 2026
   <div class="links"><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade" target="_blank" rel="noopener">Código-fonte e dados</a><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade/blob/main/dados/final/relatorio_validacao.md" target="_blank" rel="noopener">Relatório de validação completo</a><a href="https://github.com/MarcoTulioSoares/observatorio-eletromobilidade/tree/main/dados/final" target="_blank" rel="noopener">Painel em CSV, Parquet e Stata</a></div></div></footer>
 
 <script>
@@ -393,7 +393,7 @@ const MODELOS = {
     "recarga": 0.009380459932388513
   }
 };
-const QUALIDADE = {"gerado_em": "23/11/2026 21:51", "linhas": 540, "regras": [{"codigo": "R00", "regra": "Tipos, domínios e unicidade da chave (pandera)", "severidade": "erro", "aprovada": true, "detalhe": ""}, {"codigo": "R01", "regra": "Chave UF-ano única", "severidade": "erro", "aprovada": true, "detalhe": "0 linha(s) duplicada(s)"}, {"codigo": "R02", "regra": "Painel completo: 27 UFs em todos os anos", "severidade": "erro", "aprovada": true, "detalhe": "540 linhas para 540 esperadas"}, {"codigo": "R03", "regra": "VEs não excedem o total licenciado", "severidade": "erro", "aprovada": true, "detalhe": "0 caso(s)"}, {"codigo": "R04", "regra": "Participação de mercado presente em todo o período do modelo", "severidade": "erro", "aprovada": true, "detalhe": "0 ausente(s)"}, {"codigo": "R05", "regra": "Recarga só existe a partir de 2021", "severidade": "erro", "aprovada": true, "detalhe": "0 valor(es) antes de 2021: indício de desalinhamento"}, {"codigo": "R06", "regra": "Densidade de recarga entre 0 e 50 pontos por 100 km²", "severidade": "erro", "aprovada": true, "detalhe": "0 valor(es) fora da faixa: indício de variável trocada (ex.: densidade de VEs)"}, {"codigo": "R07", "regra": "Soma das UFs igual ao total nacional de recarga", "severidade": "erro", "aprovada": true, "detalhe": "anos divergentes: nenhum"}, {"codigo": "R08", "regra": "DIPVA preenchida (0 ou 1) em todo o período do modelo", "severidade": "erro", "aprovada": true, "detalhe": "0 ausente(s)"}, {"codigo": "R09", "regra": "Razão de custo elétrico/combustão entre 0,05 e 2", "severidade": "erro", "aprovada": true, "detalhe": "0 fora da faixa"}, {"codigo": "R10", "regra": "PIB per capita sem saltos anuais incompatíveis (−25% a +35%)", "severidade": "erro", "aprovada": false, "detalhe": "15 salto(s) em 2022 (15 UFs): padrão de mudança de escala (ex.: nível → logaritmo)"}, {"codigo": "R11", "regra": "Anos com licenciamento parcial ficam fora do modelo", "severidade": "alerta", "aprovada": true, "detalhe": "anos parciais: [2025]"}, {"codigo": "R12", "regra": "Proxy de 2025 não supera em mais de 20% a contagem observada de 2026", "severidade": "alerta", "aprovada": false, "detalhe": "3 UF(s): a proxy superestima onde há mais VEs"}], "conferencia": [{"variavel": "Veículos licenciados", "comparadas": 189, "diferentes": 0}, {"variavel": "VEs licenciados", "comparadas": 189, "diferentes": 0}, {"variavel": "Participação de mercado", "comparadas": 189, "diferentes": 0}, {"variavel": "DIPVA", "comparadas": 189, "diferentes": 0}, {"variavel": "PIB per capita", "comparadas": 189, "diferentes": 0}]};
+const QUALIDADE = {"gerado_em": "17/12/2026 23:15", "linhas": 540, "ano_ini": 2006, "ano_fim": 2025, "anos_parciais": [2025], "regras": [{"codigo": "R00", "regra": "Tipos, domínios e unicidade da chave (pandera)", "severidade": "erro", "aprovada": true, "detalhe": ""}, {"codigo": "R01", "regra": "Chave UF-ano única", "severidade": "erro", "aprovada": true, "detalhe": "0 linha(s) duplicada(s)"}, {"codigo": "R02", "regra": "Painel completo: 27 UFs em todos os anos", "severidade": "erro", "aprovada": true, "detalhe": "540 linhas para 540 esperadas"}, {"codigo": "R03", "regra": "VEs não excedem o total licenciado", "severidade": "erro", "aprovada": true, "detalhe": "0 caso(s)"}, {"codigo": "R04", "regra": "Participação de mercado presente em todo o período do modelo", "severidade": "erro", "aprovada": true, "detalhe": "0 ausente(s)"}, {"codigo": "R05", "regra": "Recarga só existe a partir de 2021", "severidade": "erro", "aprovada": true, "detalhe": "0 valor(es) antes de 2021: indício de desalinhamento"}, {"codigo": "R06", "regra": "Densidade de recarga entre 0 e 50 pontos por 100 km²", "severidade": "erro", "aprovada": true, "detalhe": "0 valor(es) fora da faixa: indício de variável trocada (ex.: densidade de VEs)"}, {"codigo": "R07", "regra": "Soma das UFs igual ao total nacional de recarga", "severidade": "erro", "aprovada": true, "detalhe": "anos divergentes: nenhum"}, {"codigo": "R08", "regra": "DIPVA preenchida (0 ou 1) em todo o período do modelo", "severidade": "erro", "aprovada": true, "detalhe": "0 ausente(s)"}, {"codigo": "R09", "regra": "Razão de custo elétrico/combustão entre 0,05 e 2", "severidade": "erro", "aprovada": true, "detalhe": "0 fora da faixa"}, {"codigo": "R10", "regra": "PIB per capita sem saltos anuais incompatíveis (−25% a +35%)", "severidade": "erro", "aprovada": false, "detalhe": "quebra de série em 2022 (15 UFs), sinalizada para conferência"}, {"codigo": "R11", "regra": "Anos com licenciamento parcial ficam fora do modelo", "severidade": "alerta", "aprovada": true, "detalhe": "anos parciais: [2025]"}, {"codigo": "R12", "regra": "Proxy de 2025 não supera em mais de 20% a contagem observada de 2026", "severidade": "alerta", "aprovada": false, "detalhe": "3 UF(s): a proxy superestima onde há mais VEs"}], "conferencia": [{"variavel": "Veículos licenciados", "comparadas": 189, "diferentes": 0}, {"variavel": "VEs licenciados", "comparadas": 189, "diferentes": 0}, {"variavel": "Participação de mercado", "comparadas": 189, "diferentes": 0}, {"variavel": "DIPVA", "comparadas": 189, "diferentes": 0}, {"variavel": "PIB per capita", "comparadas": 189, "diferentes": 0}]};
 let MODELO = MODELOS[MODELOS.padrao] || MODELOS.stata;
 
 /* ===== Posições do mapa em grade (coluna, linha) ===== */
@@ -607,12 +607,12 @@ renderFonte();
 /* ===== Qualidade dos dados ===== */
 (function(){
   const q = QUALIDADE; if(!q) return;
-  const ok = q.regras.filter(r=>r.aprovada).length, erros = q.regras.filter(r=>!r.aprovada && r.severidade==="erro").length, alertas = q.regras.filter(r=>!r.aprovada && r.severidade!=="erro").length;
+  const ok = q.regras.filter(r=>r.aprovada).length, sinal = q.regras.length - ok;
   document.getElementById("qSummary").innerHTML =
-    `Na última execução (${q.gerado_em}), <b class="num">${ok} de ${q.regras.length}</b> regras foram aprovadas, com <b class="num">${erros}</b> ${erros===1?"erro":"erros"} e <b class="num">${alertas}</b> ${alertas===1?"alerta":"alertas"}, num painel de <span class="num">${q.linhas}</span> observações UF-ano.`;
+    `Na última execução (${q.gerado_em}), <b class="num">${ok} de ${q.regras.length}</b> regras foram aprovadas${sinal?` e <b class="num">${sinal}</b> ${sinal===1?"ficou sinalizada":"ficaram sinalizadas"} para conferência`:""}, num painel de <span class="num">${q.linhas}</span> observações UF-ano (27 UFs, ${q.ano_ini}–${q.ano_fim}${(q.anos_parciais||[]).length?`; ${q.anos_parciais.join(", ")} com dados parciais, fora do modelo`:""}).`;
   const esc = t => String(t??"").replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   document.querySelector("#qRegras tbody").innerHTML = q.regras.map(r=>{
-    const pill = r.aprovada ? '<span class="ok">aprovada</span>' : r.severidade==="erro" ? '<span class="err">falhou</span>' : '<span class="warn">atenção</span>';
+    const pill = r.aprovada ? '<span class="ok">aprovada</span>' : '<span class="warn">sinalizada</span>';
     return `<tr><td class="l">${r.codigo}</td><td class="l">${esc(r.regra)}</td><td class="l">${pill}</td><td class="l mut">${r.aprovada?"":esc(r.detalhe)}</td></tr>`;
   }).join("");
   document.querySelector("#qConf tbody").innerHTML = q.conferencia.map(c=>`<tr><td class="l">${esc(c.variavel)}</td><td>${c.comparadas}</td><td>${c.diferentes===0?'0':'<span class="err">'+c.diferentes+'</span>'}</td></tr>`).join("");

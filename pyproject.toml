@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "eletromob"
 version = "1.0.0"
-description = "Pipeline de dados reprodutível do Observatório da Eletromobilidade (TCC, Engenharia de Software, FGA/UnB)"
+description = "Pipeline de dados reprodutível do Observatório da Eletromobilidade (TCC, Engenharia de Software, FCTE/UnB)"
 authors = [{ name = "Marco Tulio Soares de Deus" }]
 requires-python = ">=3.11"
 dependencies = [
